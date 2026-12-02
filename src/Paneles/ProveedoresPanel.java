@@ -13,10 +13,12 @@ import javax.swing.border.LineBorder;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
 
 public class ProveedoresPanel {
 
-	private JFrame frame;
+	private JFrame frmInventarioSupermercado;
 	private JTextField txtContacto;
 	private JTextField txtTelefono;
 	private JTextField textField;
@@ -33,7 +35,7 @@ public class ProveedoresPanel {
 			public void run() {
 				try {
 					ProveedoresPanel window = new ProveedoresPanel();
-					window.frame.setVisible(true);
+					window.frmInventarioSupermercado.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -52,16 +54,17 @@ public class ProveedoresPanel {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-		frame = new JFrame();
-		frame.setBounds(100, 100, 1141, 661);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		frmInventarioSupermercado = new JFrame();
+		frmInventarioSupermercado.setTitle("Inventario Supermercado - Proveedores");
+		frmInventarioSupermercado.setBounds(100, 100, 1141, 661);
+		frmInventarioSupermercado.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frmInventarioSupermercado.getContentPane().setLayout(null);
 		
 		JPanel panelProductos = new JPanel();
 		panelProductos.setLayout(null);
 		panelProductos.setBackground(new Color(255, 128, 128));
 		panelProductos.setBounds(0, 0, 1125, 53);
-		frame.getContentPane().add(panelProductos);
+		frmInventarioSupermercado.getContentPane().add(panelProductos);
 		
 		JLabel TituloProductos = new JLabel("Inventario Supermercado");
 		TituloProductos.setFont(new Font("Yu Gothic", Font.BOLD, 26));
@@ -76,16 +79,11 @@ public class ProveedoresPanel {
 		UsuarioInv.setBounds(871, 21, 105, 14);
 		panelProductos.add(UsuarioInv);
 		
-		JLabel lblProveedoress = new JLabel("Datos del proveedor");
-		lblProveedoress.setBackground(SystemColor.inactiveCaptionBorder);
-		lblProveedoress.setBounds(20, 64, 125, 14);
-		frame.getContentPane().add(lblProveedoress);
-		
 		JPanel panelDatosProveedores = new JPanel();
 		panelDatosProveedores.setLayout(null);
 		panelDatosProveedores.setBorder(new LineBorder(new Color(0, 0, 0)));
-		panelDatosProveedores.setBounds(10, 64, 1105, 124);
-		frame.getContentPane().add(panelDatosProveedores);
+		panelDatosProveedores.setBounds(10, 90, 1105, 124);
+		frmInventarioSupermercado.getContentPane().add(panelDatosProveedores);
 		
 		JLabel lblContacto = new JLabel("Contacto:");
 		lblContacto.setBounds(10, 28, 68, 21);
@@ -144,23 +142,41 @@ public class ProveedoresPanel {
 		btnNewButton_2.setBounds(739, 73, 112, 29);
 		panelDatosProveedores.add(btnNewButton_2);
 		
+		JLabel lblProveedoress = new JLabel("Datos del proveedor");
+		lblProveedoress.setBounds(10, 3, 125, 14);
+		panelDatosProveedores.add(lblProveedoress);
+		lblProveedoress.setBackground(SystemColor.inactiveCaptionBorder);
+		
 		JLabel lblBuscarProvee = new JLabel("Buscar:");
 		lblBuscarProvee.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblBuscarProvee.setBackground(SystemColor.inactiveCaptionBorder);
-		lblBuscarProvee.setBounds(20, 199, 70, 24);
-		frame.getContentPane().add(lblBuscarProvee);
+		lblBuscarProvee.setBounds(20, 225, 70, 24);
+		frmInventarioSupermercado.getContentPane().add(lblBuscarProvee);
 		
 		txtBuscadorProvee = new JTextField();
 		txtBuscadorProvee.setColumns(10);
-		txtBuscadorProvee.setBounds(100, 199, 327, 24);
-		frame.getContentPane().add(txtBuscadorProvee);
+		txtBuscadorProvee.setBounds(100, 225, 327, 24);
+		frmInventarioSupermercado.getContentPane().add(txtBuscadorProvee);
 		
 		JButton btnBuscar = new JButton("Buscar");
-		btnBuscar.setBounds(447, 199, 109, 24);
-		frame.getContentPane().add(btnBuscar);
+		btnBuscar.setBounds(447, 225, 109, 24);
+		frmInventarioSupermercado.getContentPane().add(btnBuscar);
 		
 		table = new JTable();
-		table.setBounds(10, 234, 1105, 377);
-		frame.getContentPane().add(table);
+		table.setBounds(10, 260, 1105, 351);
+		frmInventarioSupermercado.getContentPane().add(table);
+		
+		JMenu MnPaginas = new JMenu("Paginas");
+		MnPaginas.setBounds(0, 53, 117, 26);
+		frmInventarioSupermercado.getContentPane().add(MnPaginas);
+		
+		JMenuItem mnItemProductos = new JMenuItem("Productos");
+		MnPaginas.add(mnItemProductos);
+		
+		JMenuItem mnItemMovimientos = new JMenuItem("Movimientos");
+		MnPaginas.add(mnItemMovimientos);
+		
+		JMenuItem mnItemAlertas = new JMenuItem("Alertas y Reportes");
+		MnPaginas.add(mnItemAlertas);
 	}
 }

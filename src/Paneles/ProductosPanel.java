@@ -15,6 +15,8 @@ import java.awt.SystemColor;
 import javax.swing.JTable;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
 
 public class ProductosPanel {
 
@@ -88,12 +90,12 @@ public class ProductosPanel {
 		
 		JLabel LabelDatosProductoss = new JLabel("Datos del producto");
 		LabelDatosProductoss.setBackground(SystemColor.inactiveCaptionBorder);
-		LabelDatosProductoss.setBounds(20, 64, 109, 14);
+		LabelDatosProductoss.setBounds(20, 90, 109, 14);
 		frmIventarioProductos.getContentPane().add(LabelDatosProductoss);
 		
 		JPanel panelDatosProductos = new JPanel();
 		panelDatosProductos.setBorder(new LineBorder(new Color(0, 0, 0)));
-		panelDatosProductos.setBounds(10, 64, 1105, 186);
+		panelDatosProductos.setBounds(10, 90, 1105, 186);
 		frmIventarioProductos.getContentPane().add(panelDatosProductos);
 		panelDatosProductos.setLayout(null);
 		
@@ -208,24 +210,37 @@ public class ProductosPanel {
 		JLabel lblBuscarPorNombre = new JLabel("Buscar por nombre o codigo:");
 		lblBuscarPorNombre.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblBuscarPorNombre.setBackground(SystemColor.inactiveCaptionBorder);
-		lblBuscarPorNombre.setBounds(20, 261, 195, 24);
+		lblBuscarPorNombre.setBounds(20, 287, 195, 24);
 		frmIventarioProductos.getContentPane().add(lblBuscarPorNombre);
 		
 		txtBusqueda = new JTextField();
-		txtBusqueda.setBounds(228, 261, 327, 24);
+		txtBusqueda.setBounds(228, 287, 327, 24);
 		frmIventarioProductos.getContentPane().add(txtBusqueda);
 		txtBusqueda.setColumns(10);
 		
 		JButton btnBuscar = new JButton("Buscar");
-		btnBuscar.setBounds(575, 261, 109, 24);
+		btnBuscar.setBounds(575, 287, 109, 24);
 		frmIventarioProductos.getContentPane().add(btnBuscar);
 		
 		JButton btnVerTodos = new JButton("Ver todos");
-		btnVerTodos.setBounds(694, 261, 109, 24);
+		btnVerTodos.setBounds(694, 287, 109, 24);
 		frmIventarioProductos.getContentPane().add(btnVerTodos);
 		
 		tablaProductos = new JTable();
-		tablaProductos.setBounds(10, 296, 1105, 313);
+		tablaProductos.setBounds(10, 322, 1105, 287);
 		frmIventarioProductos.getContentPane().add(tablaProductos);
+		
+		JMenu MnPaginas = new JMenu("Paginas");
+		MnPaginas.setBounds(0, 53, 117, 26);
+		frmIventarioProductos.getContentPane().add(MnPaginas);
+		
+		JMenuItem mnItemProveedores = new JMenuItem("Proveedores");
+		MnPaginas.add(mnItemProveedores);
+		
+		JMenuItem mnItemMovimientos = new JMenuItem("Movimientos");
+		MnPaginas.add(mnItemMovimientos);
+		
+		JMenuItem mnItemAlertas = new JMenuItem("Alertas y Reportes");
+		MnPaginas.add(mnItemAlertas);
 	}
 }
