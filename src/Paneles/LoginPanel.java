@@ -9,13 +9,14 @@ import java.awt.Font;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.Color;
+import javax.swing.JPasswordField;
 
 public class LoginPanel {
 
 	private JFrame frmInventarioSupermercado;
 	private final JPanel PanelLogin = new JPanel();
 	private JTextField Usuario;
-	private JTextField Contrasena;
+	private JPasswordField passwordField;
 
 	/**
 	 * Launch the application.
@@ -76,17 +77,16 @@ public class LoginPanel {
 		
 		JLabel LabelContrasena = new JLabel("Contraseña");
 		LabelContrasena.setFont(new Font("Tahoma", Font.PLAIN, 18));
-		LabelContrasena.setBounds(33, 215, 88, 30);
+		LabelContrasena.setBounds(34, 215, 88, 30);
 		frmInventarioSupermercado.getContentPane().add(LabelContrasena);
-		
-		Contrasena = new JTextField();
-		Contrasena.setColumns(10);
-		Contrasena.setBounds(141, 218, 319, 30);
-		frmInventarioSupermercado.getContentPane().add(Contrasena);
 		
 		JButton Ingreso = new JButton("Ingresar");
 		Ingreso.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		Ingreso.setBounds(202, 291, 130, 33);
 		frmInventarioSupermercado.getContentPane().add(Ingreso);
+		
+		passwordField = new JPasswordField();
+		passwordField.setBounds(141, 218, 319, 30);
+		frmInventarioSupermercado.getContentPane().add(passwordField);
 	}
 }

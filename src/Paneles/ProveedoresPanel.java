@@ -12,10 +12,18 @@ import java.awt.SystemColor;
 import javax.swing.border.LineBorder;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.JTable;
 
 public class ProveedoresPanel {
 
 	private JFrame frame;
+	private JTextField txtContacto;
+	private JTextField txtTelefono;
+	private JTextField textField;
+	private JTextField textField_1;
+	private JTextField textField_2;
+	private JTextField txtBuscadorProvee;
+	private JTable table;
 
 	/**
 	 * Launch the application.
@@ -73,10 +81,86 @@ public class ProveedoresPanel {
 		lblProveedoress.setBounds(20, 64, 125, 14);
 		frame.getContentPane().add(lblProveedoress);
 		
-		JPanel panelDatosProductos = new JPanel();
-		panelDatosProductos.setLayout(null);
-		panelDatosProductos.setBorder(new LineBorder(new Color(0, 0, 0)));
-		panelDatosProductos.setBounds(10, 64, 1105, 124);
-		frame.getContentPane().add(panelDatosProductos);
+		JPanel panelDatosProveedores = new JPanel();
+		panelDatosProveedores.setLayout(null);
+		panelDatosProveedores.setBorder(new LineBorder(new Color(0, 0, 0)));
+		panelDatosProveedores.setBounds(10, 64, 1105, 124);
+		frame.getContentPane().add(panelDatosProveedores);
+		
+		JLabel lblContacto = new JLabel("Contacto:");
+		lblContacto.setBounds(10, 28, 68, 21);
+		panelDatosProveedores.add(lblContacto);
+		
+		JLabel lblTelefono = new JLabel("Telefono:");
+		lblTelefono.setBounds(10, 73, 68, 21);
+		panelDatosProveedores.add(lblTelefono);
+		
+		txtContacto = new JTextField();
+		txtContacto.setBounds(91, 28, 215, 21);
+		panelDatosProveedores.add(txtContacto);
+		txtContacto.setColumns(10);
+		
+		txtTelefono = new JTextField();
+		txtTelefono.setColumns(10);
+		txtTelefono.setBounds(88, 73, 215, 21);
+		panelDatosProveedores.add(txtTelefono);
+		
+		JLabel lblEmpresa = new JLabel("Empresa:");
+		lblEmpresa.setBounds(393, 28, 68, 21);
+		panelDatosProveedores.add(lblEmpresa);
+		
+		JLabel lblEmail = new JLabel("Email:");
+		lblEmail.setBounds(393, 73, 68, 21);
+		panelDatosProveedores.add(lblEmail);
+		
+		textField = new JTextField();
+		textField.setColumns(10);
+		textField.setBounds(474, 28, 215, 21);
+		panelDatosProveedores.add(textField);
+		
+		textField_1 = new JTextField();
+		textField_1.setColumns(10);
+		textField_1.setBounds(471, 73, 215, 21);
+		panelDatosProveedores.add(textField_1);
+		
+		JLabel lblRNC = new JLabel("RNC:");
+		lblRNC.setBounds(799, 28, 68, 21);
+		panelDatosProveedores.add(lblRNC);
+		
+		textField_2 = new JTextField();
+		textField_2.setColumns(10);
+		textField_2.setBounds(880, 28, 215, 21);
+		panelDatosProveedores.add(textField_2);
+		
+		JButton btnNewButton = new JButton("Eliminar");
+		btnNewButton.setBounds(983, 73, 112, 29);
+		panelDatosProveedores.add(btnNewButton);
+		
+		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.setBounds(861, 73, 112, 29);
+		panelDatosProveedores.add(btnGuardar);
+		
+		JButton btnNewButton_2 = new JButton("Nuevo");
+		btnNewButton_2.setBounds(739, 73, 112, 29);
+		panelDatosProveedores.add(btnNewButton_2);
+		
+		JLabel lblBuscarProvee = new JLabel("Buscar:");
+		lblBuscarProvee.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		lblBuscarProvee.setBackground(SystemColor.inactiveCaptionBorder);
+		lblBuscarProvee.setBounds(20, 199, 70, 24);
+		frame.getContentPane().add(lblBuscarProvee);
+		
+		txtBuscadorProvee = new JTextField();
+		txtBuscadorProvee.setColumns(10);
+		txtBuscadorProvee.setBounds(100, 199, 327, 24);
+		frame.getContentPane().add(txtBuscadorProvee);
+		
+		JButton btnBuscar = new JButton("Buscar");
+		btnBuscar.setBounds(447, 199, 109, 24);
+		frame.getContentPane().add(btnBuscar);
+		
+		table = new JTable();
+		table.setBounds(10, 234, 1105, 377);
+		frame.getContentPane().add(table);
 	}
 }

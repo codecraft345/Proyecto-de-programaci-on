@@ -59,7 +59,7 @@ public class ProductosPanel {
 	private void initialize() {
 		frmIventarioProductos = new JFrame();
 		frmIventarioProductos.setTitle("Inventario  Supermercado - Productos");
-		frmIventarioProductos.setBounds(100, 100, 1141, 659);
+		frmIventarioProductos.setBounds(100, 100, 1141, 661);
 		frmIventarioProductos.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frmIventarioProductos.getContentPane().setLayout(null);
 		
@@ -193,17 +193,17 @@ public class ProductosPanel {
 		textField_4.setBounds(862, 97, 233, 26);
 		panelDatosProductos.add(textField_4);
 		
-		JButton btnNewButton = new JButton("Eliminar");
-		btnNewButton.setBounds(948, 134, 147, 32);
-		panelDatosProductos.add(btnNewButton);
+		JButton btnEliminarProduc = new JButton("Eliminar");
+		btnEliminarProduc.setBounds(948, 134, 147, 32);
+		panelDatosProductos.add(btnEliminarProduc);
 		
-		JButton btnGuardar = new JButton("Guardar");
-		btnGuardar.setBounds(791, 136, 147, 32);
-		panelDatosProductos.add(btnGuardar);
+		JButton btnGuardarProduc = new JButton("Guardar");
+		btnGuardarProduc.setBounds(791, 136, 147, 32);
+		panelDatosProductos.add(btnGuardarProduc);
 		
-		JButton btnNuevo = new JButton("Nuevo");
-		btnNuevo.setBounds(634, 136, 147, 32);
-		panelDatosProductos.add(btnNuevo);
+		JButton btnNuevoProduc = new JButton("Nuevo");
+		btnNuevoProduc.setBounds(634, 136, 147, 32);
+		panelDatosProductos.add(btnNuevoProduc);
 		
 		JLabel lblBuscarPorNombre = new JLabel("Buscar por nombre o codigo:");
 		lblBuscarPorNombre.setFont(new Font("Tahoma", Font.PLAIN, 15));
