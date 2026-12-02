@@ -27,8 +27,8 @@ public class ProductosPanel {
 	private JTextField txtNombre;
 	private JTextField txtVenta;
 	private JTextField txtMinimo;
-	private JTextField textField_3;
-	private JTextField textField_4;
+	private JTextField txtVencimiento;
+	private JTextField txtMarca;
 	private JTextField txtBusqueda;
 	private JTable tablaProductos;
 
@@ -181,19 +181,19 @@ public class ProductosPanel {
 		lblMarca.setBounds(634, 97, 83, 26);
 		panelDatosProductos.add(lblMarca);
 		
-		textField_3 = new JTextField();
-		textField_3.setColumns(10);
-		textField_3.setBounds(862, 60, 233, 26);
-		panelDatosProductos.add(textField_3);
+		txtVencimiento = new JTextField();
+		txtVencimiento.setColumns(10);
+		txtVencimiento.setBounds(862, 60, 233, 26);
+		panelDatosProductos.add(txtVencimiento);
 		
-		JComboBox comboTipo_1_1 = new JComboBox();
-		comboTipo_1_1.setBounds(862, 23, 233, 26);
-		panelDatosProductos.add(comboTipo_1_1);
+		JComboBox comboCategoria = new JComboBox();
+		comboCategoria.setBounds(862, 23, 233, 26);
+		panelDatosProductos.add(comboCategoria);
 		
-		textField_4 = new JTextField();
-		textField_4.setColumns(10);
-		textField_4.setBounds(862, 97, 233, 26);
-		panelDatosProductos.add(textField_4);
+		txtMarca = new JTextField();
+		txtMarca.setColumns(10);
+		txtMarca.setBounds(862, 97, 233, 26);
+		panelDatosProductos.add(txtMarca);
 		
 		JButton btnEliminarProduc = new JButton("Eliminar");
 		btnEliminarProduc.setBounds(948, 134, 147, 32);
@@ -242,5 +242,10 @@ public class ProductosPanel {
 		
 		JMenuItem mnItemAlertas = new JMenuItem("Alertas y Reportes");
 		MnPaginas.add(mnItemAlertas);
+	}
+
+	public void mostrar() {
+		// TODO Auto-generated method stub
+		
 	}
 }

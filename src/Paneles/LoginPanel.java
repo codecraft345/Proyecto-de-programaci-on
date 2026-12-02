@@ -5,11 +5,16 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.Color;
 import javax.swing.JPasswordField;
+import java.awt.event.ActionListener;
+import java.util.Arrays;
+import java.awt.event.ActionEvent;
 
 public class LoginPanel {
 
@@ -44,6 +49,34 @@ public class LoginPanel {
 	/**
 	 * Initialize the contents of the frame.
 	 */
+	
+	public void mostrar() {
+		frmInventarioSupermercado.setVisible(true);
+	}
+	
+	private void ingresar(boolean proveedores) {
+		String usuario = Usuario.getText().trim();
+		char[] clave = passwordField.getPassword();
+		try {
+			if (usuario.isEmpty() || clave.length == 0) {
+				JOptionPane.showMessageDialog(frmInventarioSupermercado, "Complete usuario y contraseña.");
+				return;
+			}
+			if (!Sesion.validar(usuario, clave)) {
+				JOptionPane.showMessageDialog(frmInventarioSupermercado, "Credenciales incorrectas.");
+				return;
+			}
+			Sesion.usuario = usuario;
+			if (proveedores) new ProductosPanel().mostrar();			
+			frmInventarioSupermercado.dispose();
+		} finally {
+			Arrays.fill(clave, '\0');
+			passwordField.setText("");
+		}
+	}
+	
+	
+	
 	private void initialize() {
 		frmInventarioSupermercado = new JFrame();
 		frmInventarioSupermercado.setTitle("Inventario Supermercado - Iniciar Sesion");
@@ -80,10 +113,12 @@ public class LoginPanel {
 		LabelContrasena.setBounds(34, 215, 88, 30);
 		frmInventarioSupermercado.getContentPane().add(LabelContrasena);
 		
-		JButton Ingreso = new JButton("Ingresar");
-		Ingreso.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		Ingreso.setBounds(202, 291, 130, 33);
-		frmInventarioSupermercado.getContentPane().add(Ingreso);
+		JButton btnIngreso = new JButton("Ingresar");
+		btnIngreso.addActionListener(e -> ingresar(true));
+		frmInventarioSupermercado.getContentPane().add(btnIngreso);
+		btnIngreso.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		btnIngreso.setBounds(202, 291, 130, 33);
+		frmInventarioSupermercado.getContentPane().add(btnIngreso);
 		
 		passwordField = new JPasswordField();
 		passwordField.setBounds(141, 218, 319, 30);
